@@ -147,6 +147,48 @@ tr:nth-child(even) {
     color: #666;
 }
 
+/* Telegram 联系卡片样式 */
+a.telegram-card {
+  display: block;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(135, 206, 250, 0.2);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 0.8rem;
+  text-align: left;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a.telegram-card:hover {
+  background: rgba(135, 206, 250, 0.1);
+  border-color: rgba(135, 206, 250, 0.4);
+}
+
+.telegram-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #87CEFA !important;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.telegram-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.telegram-desc {
+  color: #b8c1cc;
+  line-height: 1.3;
+  margin: 0 !important;
+  font-size: 0.78rem;
+}
+
+
+
 
 /* 推荐卡片样式 */
 .promo-card {
