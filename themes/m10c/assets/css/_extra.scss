@@ -1,3 +1,39 @@
+/* 侧边栏舒展优化：适当增加间距与边距，兼顾滚动与视觉美观 */
+@media (min-width: 940px) {
+  .app-header {
+    padding: 1.25rem 1.25rem !important;
+    overflow-y: auto;
+    max-height: 100vh;
+  }
+}
+
+.app-header-avatar {
+  margin-top: 1rem !important;
+  width: 9rem !important;
+  height: 9rem !important;
+}
+
+.app-header-title {
+  margin: 0.5em 0 !important;
+  font-size: 1.35em !important;
+}
+
+.app-header p {
+  margin: 0.75rem 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.search-trigger {
+  margin: 14px auto !important;
+  padding: 6px 14px !important;
+}
+
+.app-header-social {
+  margin: 14px 0 !important;
+  font-size: 1.5rem !important;
+}
+
 // Do not add any CSS to this file in the theme sources.
 // This file can be overridden to add project-specific CSS.
 
@@ -153,9 +189,9 @@ a.telegram-card {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(135, 206, 250, 0.2);
   border-radius: 6px;
-  padding: 10px 12px;
-  margin: 12px 0;
-  font-size: 0.8rem;
+  padding: 8px 10px;
+  margin: 10px 0;
+  font-size: 0.78rem;
   text-align: left;
   text-decoration: none;
   transition: all 0.3s ease;
@@ -169,22 +205,22 @@ a.telegram-card:hover {
 .telegram-link {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   color: #87CEFA !important;
   font-weight: bold;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .telegram-link svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .telegram-desc {
   color: #b8c1cc;
   line-height: 1.3;
   margin: 0 !important;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 
 
