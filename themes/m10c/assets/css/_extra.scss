@@ -98,8 +98,8 @@ p img {
 
 .visitor-counter {
   margin: auto;
+  margin-top: 0px;  /* 根据你的需要调整间距 */
   width: 60%;
-  margin-top: 20px;  /* 根据你的需要调整间距 */
   text-align: center;  /* 可以让计数器居中显示 */
 }
 
@@ -135,8 +135,8 @@ tr:nth-child(even) {
 }
 
 .qrcode-image {
-    width: 150px; /* 设置二维码宽度 */
-    height: 150px; /* 设置二维码高度 */
+    width: 120px; /* 设置二维码宽度 */
+    height: 120px; /* 设置二维码高度 */
     display: block; /* 使图片居中 */
     margin: 0 auto; /* 水平居中 */
 }
