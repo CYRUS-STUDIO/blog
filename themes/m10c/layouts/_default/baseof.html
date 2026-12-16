@@ -66,8 +66,6 @@
       </nav>
       {{- end }}
 
-      <p>{{ .Site.Params.description | default "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vehicula turpis sit amet elit pretium." }}</p>
-
       {{- with .Site.Params.social }}
       <div class="app-header-social">
         {{ range . }}
@@ -77,7 +75,17 @@
         {{ end }}
       </div>
       {{- end }}
-      
+
+      <div class="promo-card">
+        <div class="promo-header">
+          <span class="promo-tag">推荐</span>
+          <strong>魔戒云加速</strong>
+        </div>
+        <p class="promo-desc">按量计费套餐，流量永不过期。多设备通用，支持叠加不覆盖。</p>
+        <a href="https://mojie.app/register?aff=bnYEDNrH" target="_blank" rel="noopener" class="promo-btn">立即获取</a>
+      </div>
+
+      <p>{{ .Site.Params.description | default "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vehicula turpis sit amet elit pretium." }}</p>
 
       <div class="qrcode-container">
           <img src="{{ "gongzhonghao.jpg" | relURL }}" alt="公众号二维码" class="qrcode-image">
@@ -86,7 +94,7 @@
 
       <div class="visitor-counter">               
         <!-- 👀 访客统计显示区域，初始隐藏 -->
-        <div id="pageview-wrapper" style="display: none; margin-top: 1rem; font-size: 0.9rem; color: #888;">
+        <div id="pageview-wrapper" style="display: none; margin-top: 0.5rem; font-size: 0.9rem; color: #888;">
           👀 访问次数：<span class="waline-pageview-count" data-path="/">0</span>
         </div>
       </div>
