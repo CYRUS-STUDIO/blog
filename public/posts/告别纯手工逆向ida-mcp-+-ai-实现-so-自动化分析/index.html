@@ -56,8 +56,8 @@ Python 3.11&#43;：运行 MCP Server 及相关组件。
   <meta property="og:locale" content="zh_cn">
   <meta property="og:type" content="article">
     <meta property="article:section" content="posts">
-    <meta property="article:published_time" content="2026-12-16T15:33:54+08:00">
-    <meta property="article:modified_time" content="2026-12-16T15:33:54+08:00">
+    <meta property="article:published_time" content="2026-12-16T19:48:18+08:00">
+    <meta property="article:modified_time" content="2026-12-16T19:48:18+08:00">
 
     
     <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
@@ -348,7 +348,7 @@ Python 3.11&#43;：运行 MCP Server 及相关组件。
   <title>clock</title>
   <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
 </svg>
-          8 min read
+          7 min read
         </span>
       </div>
     </div>
@@ -445,7 +445,7 @@ Run `uvx ida-hcli ida python doctor` for details and fixes.
 To skip this check: `uvx ida-hcli plugin --no-python-environment-check install &lt;name&gt;`
 Error: pip failed: No matching distribution found for ida-nexus&gt;=0.13.0. Set HCLI_DEBUG=1 to see the output of pip.
 Aborted.
-</code></pre><p>从报错来看，是 <strong>HCLI 在安装 IDA MCP 相关组件时，无法找到 ** ida-nexus&gt;=0.13.0</strong> 这个 Python 包的可安装版本。**</p>
+</code></pre><p>从报错来看，是 HCLI 在安装 IDA MCP 相关组件时，无法找到 ida-nexus&gt;=0.13.0 这个 Python 包的可安装版本。</p>
 <p>在 PowerShell 执行：</p>
 <pre tabindex="0"><code>uvx ida-hcli ida python explain-environment
 </code></pre><p>这个命令会显示 HCLI 如何选择 IDA 安装目录、版本以及 Python 解释器。</p>
@@ -456,7 +456,7 @@ Known IDA installations
   D:\App\IDA Professional 9.4  (v9.4)
 
 Selected installation
-  install dir: D:\App\IDA Professional 9.4  (via C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\ida-config.json)
+  install dir: D:\App\IDA Professional 9.4  (via C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\ida-config.json)
   # IDA 9.4 识别正确
 
 Architecture and version
@@ -484,7 +484,7 @@ IDAPython virtualenv
 Python version
   final python exe: D:\App\IDA_Pro\IDA_Pro_7.7\python38\python.exe
   probed version: 3.8  (via running python.exe)
-  HCLI interpreter: 3.10  (via C:\Users\17759\AppData\Local\uv\cache\archive-v0\9TnEXjAHOX67We0w\Scripts\python.exe)
+  HCLI interpreter: 3.10  (via C:\Users\cyrus\AppData\Local\uv\cache\archive-v0\9TnEXjAHOX67We0w\Scripts\python.exe)
   # HCLI 自身的 Python 是 3.10
   # 这个 Python 是 uv 为 HCLI 创建的运行环境，不等于 IDA 使用的 Python。
   
@@ -509,10 +509,10 @@ idapyswitch to point IDA at it.
 <pre tabindex="0"><code>uvx ida-hcli ida python doctor
 </code></pre><p>理想情况下应该看到：</p>
 <pre tabindex="0"><code>IDA installation
-  directory: D:\App\IDA Professional 9.4 (via C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\ida-config.json)
+  directory: D:\App\IDA Professional 9.4 (via C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\ida-config.json)
   version: 9.4
   platform: windows-x86_64
-  user directory ($IDAUSR): C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro
+  user directory ($IDAUSR): C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro
 
 IDA&#39;s Python
   interpreter: D:\App\python\python.exe (via derived from idat probe)
@@ -547,7 +547,7 @@ Add the following to your agent&#39;s MCP configuration, then restart it:
   }
 }
 </code></pre><p>warning 提示 IDA&rsquo;s Python is not a virtual environment  只需要重启一下 PowerShell 和 IDA 即可。</p>
-<h1 id="五codex-桌面版--ida-mcp">五、Codex 桌面版 + IDA MCP</h1>
+<h1 id="五codex--ida-mcp">五、Codex + IDA MCP</h1>
 <p>让 Codex 通过 MCP 操作 IDA Pro，分析 .so 文件。</p>
 <h2 id="方式一通过图形界面配置">方式一：通过图形界面配置</h2>
 <ol>
@@ -613,12 +613,12 @@ args = [
 <p>通过检查 IDA Pro 的 Output 窗口发现是 ida_nexus 模块缺失导致。</p>
 <h1 id="六解决-modulenotfounderror-no-module-named-ida_nexus">六、解决 ModuleNotFoundError: No module named &lsquo;ida_nexus&rsquo;</h1>
 <p>打开 IDA Pro 时  Output 窗口输出日志如下：</p>
-<pre tabindex="0"><code>IDAPython: Requested to use virtual environment interpreter at C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\venv\Scripts\python.exe
-C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py: No module named &#39;ida_nexus&#39;
+<pre tabindex="0"><code>IDAPython: Requested to use virtual environment interpreter at C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\venv\Scripts\python.exe
+C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py: No module named &#39;ida_nexus&#39;
 Traceback (most recent call last):
   File &#34;D:\App\IDA Professional 9.4\python\ida_idaapi.py&#34;, line 721, in IDAPython_ExecScript
     exec(code, g)
-  File &#34;C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py&#34;, line 5, in &lt;module&gt;
+  File &#34;C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py&#34;, line 5, in &lt;module&gt;
     import ida_nexus.plugin
 ModuleNotFoundError: No module named &#39;ida_nexus&#39;
 
@@ -634,11 +634,11 @@ ModuleNotFoundError: No module named &#39;ida_nexus&#39;
 Loading processor module D:\App\IDA Professional 9.4\procs\arm.dll for ARM...OK
 Loading type libraries...
 Autoanalysis subsystem has been initialized.
-C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py: No module named &#39;ida_nexus&#39;
+C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py: No module named &#39;ida_nexus&#39;
 Traceback (most recent call last):
   File &#34;D:\App\IDA Professional 9.4\python\ida_idaapi.py&#34;, line 721, in IDAPython_ExecScript
     exec(code, g)
-  File &#34;C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py&#34;, line 5, in &lt;module&gt;
+  File &#34;C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py&#34;, line 5, in &lt;module&gt;
     import ida_nexus.plugin
 ModuleNotFoundError: No module named &#39;ida_nexus&#39;
 
@@ -649,14 +649,14 @@ Hex-Rays Decompiler plugin has been loaded (v9.4.0.260915)
 
   Please check the Edit/Plugins menu for more information.
 Hex-rays version 9.4.0.260915 has been detected, gooMBA plugin ready to use
-C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py: No module named &#39;ida_nexus&#39;
+C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py: No module named &#39;ida_nexus&#39;
 Traceback (most recent call last):
   File &#34;D:\App\IDA Professional 9.4\python\ida_idaapi.py&#34;, line 721, in IDAPython_ExecScript
     exec(code, g)
-  File &#34;C:\Users\17759\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py&#34;, line 5, in &lt;module&gt;
+  File &#34;C:\Users\cyrus\AppData\Roaming\Hex-Rays\IDA Pro\plugins\ida-mcp\ida_mcp_plugin.py&#34;, line 5, in &lt;module&gt;
     import ida_nexus.plugin
 ModuleNotFoundError: No module named &#39;ida_nexus&#39;
-</code></pre><p><strong>IDA MCP 的 Python 插件没有成功加载，缺少依赖模块 ** ida_nexus</strong>。**</p>
+</code></pre><p>IDA MCP 的 Python 插件没有成功加载，缺少依赖模块 ida_nexus。</p>
 <p>安装 ida-nexus，直接执行：</p>
 <pre tabindex="0"><code>uvx ida-hcli ida python exec -m pip install &#34;ida-nexus&gt;=0.14.2&#34;
 </code></pre><p>然后验证：</p>
@@ -818,184 +818,41 @@ ModuleNotFoundError: No module named &#39;ida_nexus&#39;
 最后给出函数的实际功能、执行流程和关键数据结构。
 
 不要仅根据函数名推测功能，必须结合伪代码和调用关系判断。
-</code></pre><h2 id="3-分析函数并自动添加-ida-注释">3. 分析函数并自动添加 IDA 注释</h2>
-<pre tabindex="0"><code># 任务：通过 IDA MCP 分析 Native 函数并完善 IDA 注释
-请使用 IDA MCP 对当前打开的 SO 文件进行逆向分析，分析目标函数，并将分析结果直接写入 IDA 数据库。
-## 一、分析目标
-目标函数：
-- 函数名称：sub_303644
-- 函数地址：以 IDA 当前数据库中的实际地址为准
-分析目标是尽可能还原该函数的实际功能，并通过注释、变量重命名等方式提高 IDA 反编译代码的可读性。
-## 二、分析要求
-### 1. 获取函数信息
-使用 IDA MCP 获取：
-- 函数完整反编译代码。
-- 函数汇编指令。
-- 函数参数及返回值。
-- 局部变量及其使用情况。
-- 所有直接调用的子函数。
-- 关键全局变量及字符串引用。
-- 函数的交叉引用和调用者。
-### 2. 深入分析函数逻辑
-不要只根据函数名称判断功能，需要结合实际代码进行分析。
-重点分析：
-- 函数整体功能。
-- 每个关键代码块的作用。
-- 参数的实际含义。
-- 重要局部变量的用途。
-- 关键子函数的功能。
-- 数据的来源及传递过程。
-- 重要条件判断及分支逻辑。
-- 返回值的含义。
-如果某个子函数对理解当前函数非常重要，可以继续反编译分析，但不要无限制展开无关调用链。
-### 3. 生成函数注释
-为目标函数添加 Function Comment。
-注释内容建议包含：
-```text
-功能：
-    简要描述函数的实际作用。
-参数：
-    arg1：参数含义
-    arg2：参数含义
-返回值：
-    返回值含义。
-核心逻辑：
-    1. ...
-    2. ...
-    3. ...
-关键子函数：
-    sub_xxx：实际功能。
-</code></pre><p>只填写已经通过代码证据确认的信息，不确定的内容标记为「待确认」。</p>
-<h3 id="4-添加关键代码注释">4. 添加关键代码注释</h3>
-<p>对于重要的反汇编指令和伪代码语句，添加对应注释。
-优先关注：</p>
-<ul>
-<li>关键函数调用。</li>
-<li>数据初始化。</li>
-<li>内存读写。</li>
-<li>字符串构造。</li>
-<li>加密、哈希及编码操作。</li>
-<li>条件判断。</li>
-<li>数据转换。</li>
-<li>返回值构造。
-注释应简洁，说明当前代码的作用，不要重复描述代码本身。
-不要给每一条普通指令都添加注释，只标注具有分析价值的位置。</li>
-</ul>
-<h3 id="5-优化变量名称">5. 优化变量名称</h3>
-<p>根据实际数据流，对含义明确的局部变量进行重命名。
-例如：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-cpp" data-lang="cpp"><span style="display:flex;"><span>v132 <span style="color:#f92672">-&gt;</span> header_name
-</span></span><span style="display:flex;"><span>v133 <span style="color:#f92672">-&gt;</span> request_header
-</span></span><span style="display:flex;"><span>v134 <span style="color:#f92672">-&gt;</span> timestamp
-</span></span></code></pre></div><p>以上仅为命名示例，必须根据实际代码确认变量含义，不能直接套用。
-命名要求：</p>
-<ul>
-<li>使用清晰、准确的英文名称。</li>
-<li>保留原有类型。</li>
-<li>不确定用途的变量不修改。</li>
-<li>不要为了统一风格批量修改无关变量。</li>
-</ul>
-<h3 id="6-关键子函数注释">6. 关键子函数注释</h3>
-<p>如果发现重要子函数，也可以对其进行分析并添加函数注释。
-但需要遵循：</p>
-<ul>
-<li>优先分析直接影响目标函数核心逻辑的子函数。</li>
-<li>只有确认了实际功能才进行重命名。</li>
-<li>不要修改无关函数。</li>
-<li>在子函数注释中说明它与目标函数之间的关系。</li>
-</ul>
-<h2 id="三ida-mcp-写入要求">三、IDA MCP 写入要求</h2>
-<p>请使用当前 IDA MCP 实际提供的数据库修改能力完成注释写入。
-具体要求：</p>
-<ol>
-<li>优先检查当前 MCP 是否支持添加函数注释、指令注释、伪代码注释及变量重命名。</li>
-<li>使用实际可用的 MCP 工具或 IDA API，不要假设某个工具一定存在。</li>
-<li>注释应写入当前 IDA 数据库，而不是仅输出在聊天窗口。</li>
-<li>添加注释前检查目标位置，避免覆盖已有的重要人工注释。</li>
-<li>对已有注释优先采用追加或合并方式，保留原始内容。</li>
-<li>不要修改函数机器码、指令、控制流或其他无关数据库信息。</li>
-<li>如果某种注释类型当前 MCP 不支持，请明确说明，不要假装已经写入。</li>
-</ol>
-<h2 id="四执行流程">四、执行流程</h2>
-<p>请按照以下顺序执行：
-第一阶段：分析</p>
-<ul>
-<li>获取目标函数信息。</li>
-<li>完成函数逻辑分析。</li>
-<li>整理函数注释、代码注释及变量重命名建议。
-第二阶段：写入</li>
-<li>添加函数注释。</li>
-<li>添加关键位置的反汇编或伪代码注释。</li>
-<li>对含义明确的变量进行重命名。</li>
-<li>对确认功能的关键子函数添加注释。
-第三阶段：验证</li>
-<li>重新读取目标函数。</li>
-<li>检查注释是否成功写入。</li>
-<li>检查变量重命名是否生效。</li>
-<li>确认原有注释没有丢失。</li>
-<li>确认没有修改无关函数。</li>
-</ul>
-<h2 id="五最终报告">五、最终报告</h2>
-<p>完成后输出：</p>
-<ol>
-<li>目标函数的功能总结。</li>
-<li>新增的函数注释。</li>
-<li>添加注释的地址及对应内容。</li>
-<li>修改前后的变量名称。</li>
-<li>新增子函数注释的列表。</li>
-<li>未能完成的操作及原因。
-<strong>注意：最终必须实际修改 IDA 数据库，并通过重新读取验证修改结果。仅在聊天窗口输出分析报告不算完成任务。</strong>
-补充要求：
-请保持 IDA 数据库注释风格统一。</li>
-</ol>
-<ul>
-<li>函数注释使用中文。</li>
-<li>变量名称使用英文 snake_case。</li>
-<li>注释尽量简洁，避免大段重复描述。</li>
-<li>不确定的功能不要强行命名。</li>
-<li>不要删除或覆盖已有人工注释。</li>
-<li>每次只修改本次分析涉及的函数及其必要的关键子函数。</li>
-</ul>
-<pre tabindex="0"><code>
+</code></pre><h2 id="4-分析-jni-注册逻辑">4. 分析 JNI 注册逻辑</h2>
+<pre tabindex="0"><code>请分析当前 SO 中的 JNI 注册机制。
 
-## 4. 分析 JNI 注册逻辑
-</code></pre><p>请分析当前 SO 中的 JNI 注册机制。</p>
-<p>重点：</p>
-<ol>
-<li>定位 JNI_OnLoad。</li>
-<li>追踪 RegisterNatives 的调用位置。</li>
-<li>找到所有 JNINativeMethod 注册表。</li>
-<li>提取 Java 类名、Native 方法名、JNI 签名和 Native 函数地址。</li>
-<li>分析是否存在动态构造注册表或间接注册的情况。</li>
-</ol>
-<p>请最终整理成表格：</p>
-<p>| Java 类名 | Java 方法名 | JNI 签名 | Native 函数地址 | 功能分析 |</p>
-<p>对于无法确认的内容，明确标注未知，不要猜测。</p>
-<pre tabindex="0"><code>
+重点：
+1. 定位 JNI_OnLoad。
+2. 追踪 RegisterNatives 的调用位置。
+3. 找到所有 JNINativeMethod 注册表。
+4. 提取 Java 类名、Native 方法名、JNI 签名和 Native 函数地址。
+5. 分析是否存在动态构造注册表或间接注册的情况。
 
-## 5. 分析加密算法
-</code></pre><p>请分析当前 SO 中的加密和数据编码逻辑。</p>
-<p>重点查找：</p>
-<ol>
-<li>AES、DES、RSA、MD5、SHA、HMAC 等算法。</li>
-<li>BoringSSL、OpenSSL 或自定义加密实现。</li>
-<li>Base64、Hex 编码与解码。</li>
-<li>密钥、IV、盐值的生成和传递过程。</li>
-<li>加密前后的数据处理流程。</li>
-</ol>
-<p>从字符串交叉引用、导入函数和调用关系入手，定位实际实现函数。</p>
-<p>对每个算法给出函数地址、参数、关键伪代码以及调用链。</p>
-<pre tabindex="0"><code>
+请最终整理成表格：
 
-## 6. 只分析指定的 IDA 数据库/二进制文件
+| Java 类名 | Java 方法名 | JNI 签名 | Native 函数地址 | 功能分析 |
 
+对于无法确认的内容，明确标注未知，不要猜测。
+</code></pre><h2 id="5-分析加密算法">5. 分析加密算法</h2>
+<pre tabindex="0"><code>请分析当前 SO 中的加密和数据编码逻辑。
 
+重点查找：
+1. AES、DES、RSA、MD5、SHA、HMAC 等算法。
+2. BoringSSL、OpenSSL 或自定义加密实现。
+3. Base64、Hex 编码与解码。
+4. 密钥、IV、盐值的生成和传递过程。
+5. 加密前后的数据处理流程。
 
-在 Prompt 开头增加下面这段即可，明确要求 AI **只分析指定的 IDA 数据库/二进制文件，不受其他已打开窗口影响** ：
-</code></pre><p><strong>分析目标限定：</strong></p>
-<p>本次分析只针对 <code>libmetasec_ov.so_0x775b6c3000_2142208_fix.so</code>。请先确认当前 IDA MCP 连接的 IDB 数据库对应的输入文件名，必须与上述文件完全一致。IDA 当前可能同时打开多个窗口或数据库，禁止切换到其他 IDB，也禁止引用其他二进制文件中的函数、地址、反编译结果或分析结论。如果当前 MCP 连接的数据库不是目标文件，请停止分析并明确告知，不要继续。</p>
-<pre tabindex="0"><code>**关键点** ：不要只写“请分析这个 SO”，而是要求 AI 先验证当前 MCP 实际连接的 IDB。这样可以避免它误把其他窗口中的同名函数或相同偏移当成目标函数。
-</code></pre>
+从字符串交叉引用、导入函数和调用关系入手，定位实际实现函数。
+
+对每个算法给出函数地址、参数、关键伪代码以及调用链。
+</code></pre><h2 id="6-只分析指定的-ida-数据库二进制文件">6. 只分析指定的 IDA 数据库/二进制文件</h2>
+<p>在 Prompt 开头增加下面这段即可，明确要求 AI <strong>只分析指定的 IDA 数据库/二进制文件，不受其他已打开窗口影响</strong> ：</p>
+<pre tabindex="0"><code>**分析目标限定：**
+
+本次分析只针对 `libmetasec_ov.so_0x775b6c3000_2142208_fix.so`。请先确认当前 IDA MCP 连接的 IDB 数据库对应的输入文件名，必须与上述文件完全一致。IDA 当前可能同时打开多个窗口或数据库，禁止切换到其他 IDB，也禁止引用其他二进制文件中的函数、地址、反编译结果或分析结论。如果当前 MCP 连接的数据库不是目标文件，请停止分析并明确告知，不要继续。
+</code></pre><p><strong>关键点</strong> ：不要只写“请分析这个 SO”，而是要求 AI 先验证当前 MCP 实际连接的 IDB。这样可以避免它误把其他窗口中的同名函数或相同偏移当成目标函数。</p>
+
   </div>
 
 

@@ -84,6 +84,7 @@
   {
     "name": "IDA Pro",
     "files": [
+      "告别纯手工逆向：IDA MCP + AI 实现 SO 自动化分析",
       "JNI 方法真实执行流长啥样？IDA × Frida 自动化 Trace 一探究竟",
       "静态分析神器 + 动态调试利器：IDA Pro × Frida 混合调试实战",
       "静态分析根本不够！IDA Pro 动态调试 Android 应用的完整实战",
