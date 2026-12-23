@@ -1,6 +1,6 @@
 +++
 title = '10 秒记录 680 万条指令：GumTrace 编译、部署与污点分析'
-date = 2026-12-23T23:43:43.422199+08:00
+date = 2026-12-23T23:46:37.545235+08:00
 draft = false
 +++
 
@@ -172,7 +172,7 @@ function loadGumTrace() {
     let dlerror = new NativeFunction(dlerrorPtr, 'pointer', []);
 
     let soPath = '/data/local/tmp/' + traceSoName;
-    // let soPath = '/data/data/com.zhiliaoapp.musically/files/gumtrace/' + traceSoName;
+    // let soPath = '/data/data/************************/files/gumtrace/' + traceSoName;
     let soHandle = dlopen(Memory.allocUtf8String(soPath), 2);
 
     if (soHandle.isNull()) {
@@ -207,7 +207,7 @@ function startTrace() {
     }
 
     let moduleNames = Memory.allocUtf8String(targetSo)
-    let outputPath = Memory.allocUtf8String('/data/data/com.zhiliaoapp.musically/trace.log')
+    let outputPath = Memory.allocUtf8String('/data/data/************************/trace.log')
     let threadId = 0   // 0 = 当前线程
     let options = Memory.alloc(8)
 
@@ -368,9 +368,9 @@ adb logcat -b all -d | grep -i 'avc: denied'
 确实是 SELinux 拦截，而且日志已经明确指出了被拒绝的操作。
 
 ```
-1|wayne:/data/data/com.zhiliaoapp.musically # logcat -b all -d | grep -i 'avc: denied'
-12-22 16:29:36.888  9978  9978 I auditd  : type=1400 audit(0.0:716715): avc: denied { execute } for comm="ChromiumNet0" path="/data/local/tmp/libGumTrace.so" dev="mmcblk0p64" ino=492414 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0 app=com.zhiliaoapp.musically
-12-22 16:29:36.888  9978  9978 W ChromiumNet0: type=1400 audit(0.0:716715): avc: denied { execute } for path="/data/local/tmp/libGumTrace.so" dev="mmcblk0p64" ino=492414 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0 app=com.zhiliaoapp.musically
+1|wayne:/data/data/************************ # logcat -b all -d | grep -i 'avc: denied'
+12-22 16:29:36.888  9978  9978 I auditd  : type=1400 audit(0.0:716715): avc: denied { execute } for comm="ChromiumNet0" path="/data/local/tmp/libGumTrace.so" dev="mmcblk0p64" ino=492414 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0 app=************************
+12-22 16:29:36.888  9978  9978 W ChromiumNet0: type=1400 audit(0.0:716715): avc: denied { execute } for path="/data/local/tmp/libGumTrace.so" dev="mmcblk0p64" ino=492414 scontext=u:r:untrusted_app:s0:c216,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0 app=************************
 ```
 
 
@@ -417,7 +417,7 @@ couldn't map "...libGumTrace.so" segment 1: Permission denied
 查看 APP 的 UID:GID
 
 ```
-wayne:/ # stat -c '%u:%g' /data/data/com.zhiliaoapp.musically
+wayne:/ # stat -c '%u:%g' /data/data/************************
 10216:10216
 ```
 
@@ -427,11 +427,11 @@ wayne:/ # stat -c '%u:%g' /data/data/com.zhiliaoapp.musically
 ```
 adb shell
 
-mkdir -p /data/data/com.zhiliaoapp.musically/files/gumtrace
-cp /data/local/tmp/libGumTrace.so /data/data/com.zhiliaoapp.musically/files/gumtrace/
-chown -R 10216:10216 /data/data/com.zhiliaoapp.musically/files/gumtrace
-chmod 700 /data/data/com.zhiliaoapp.musically/files/gumtrace
-chmod 700 /data/data/com.zhiliaoapp.musically/files/gumtrace/libGumTrace.so
+mkdir -p /data/data/************************/files/gumtrace
+cp /data/local/tmp/libGumTrace.so /data/data/************************/files/gumtrace/
+chown -R 10216:10216 /data/data/************************/files/gumtrace
+chmod 700 /data/data/************************/files/gumtrace
+chmod 700 /data/data/************************/files/gumtrace/libGumTrace.so
 ```
 chown 是 Linux 中用于修改文件或目录所有者（Owner）和所属用户组（Group）的命令。
 
@@ -440,7 +440,7 @@ chown 是 Linux 中用于修改文件或目录所有者（Owner）和所属用�
 然后修改 Frida 脚本中的加载路径：
 
 ```
-let soPath = '/data/data/com.zhiliaoapp.musically/files/gumtrace/libGumTrace.so';
+let soPath = '/data/data/************************/files/gumtrace/libGumTrace.so';
 ```
 这样文件会继承 App 私有目录对应的 SELinux 标签和访问权限。
 
@@ -479,7 +479,7 @@ adb shell -c setenforce 1
 
 
 ```
-(anti-app) PS D:\Python\CyrusDroidKit\target_apps\tiktok> frida -H 127.0.0.1:1234 -F -l gum_trace.js
+(anti-app) PS D:\Python\CyrusDroidKit\target_apps\******> frida -H 127.0.0.1:1234 -F -l gum_trace.js
      ____
     / _  |   Frida 14.2.18 - A world-class dynamic instrumentation toolkit
    | (_| |
@@ -489,7 +489,7 @@ adb shell -c setenforce 1
    . . . .       exit/quit -> Exit
    . . . .
    . . . .   More info at https://www.frida.re/docs/home/
-[Remote::TikTok]-> [GumTrace] loaded: 0xf4d7f215c45c5699
+[Remote::******]-> [GumTrace] loaded: 0xf4d7f215c45c5699
 start trace
 [GumTrace] trace started at: 12/22/2026, 10:26:04 PM
 stop trace
@@ -504,14 +504,14 @@ stop trace
 上面的示例将日志保存到：
 
 ```
-/data/data/com.zhiliaoapp.musically/trace.log
+/data/data/************************/trace.log
 ```
 
 
 获取 Trace 日志
 
 ```
-adb pull /data/data/com.zhiliaoapp.musically/trace.log .
+adb pull /data/data/************************/trace.log .
 ```
 
 
