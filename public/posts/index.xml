@@ -6,13 +6,13 @@
     <description>Recent content in Posts on CYRUS STUDIO</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:36:25 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:43:43 +0800</lastBuildDate>
     <atom:link href="https://cyrus-studio.github.io/blog/posts/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>10 秒记录 680 万条指令：GumTrace 编译、部署与污点分析全流程实战</title>
-      <link>https://cyrus-studio.github.io/blog/posts/10-%E7%A7%92%E8%AE%B0%E5%BD%95-680-%E4%B8%87%E6%9D%A1%E6%8C%87%E4%BB%A4gumtrace-%E7%BC%96%E8%AF%91%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B1%A1%E7%82%B9%E5%88%86%E6%9E%90%E5%85%A8%E6%B5%81%E7%A8%8B%E5%AE%9E%E6%88%98/</link>
-      <pubDate>Wed, 23 Dec 2026 23:36:25 +0800</pubDate>
-      <guid>https://cyrus-studio.github.io/blog/posts/10-%E7%A7%92%E8%AE%B0%E5%BD%95-680-%E4%B8%87%E6%9D%A1%E6%8C%87%E4%BB%A4gumtrace-%E7%BC%96%E8%AF%91%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B1%A1%E7%82%B9%E5%88%86%E6%9E%90%E5%85%A8%E6%B5%81%E7%A8%8B%E5%AE%9E%E6%88%98/</guid>
+      <title>10 秒记录 680 万条指令：GumTrace 编译、部署与污点分析</title>
+      <link>https://cyrus-studio.github.io/blog/posts/10-%E7%A7%92%E8%AE%B0%E5%BD%95-680-%E4%B8%87%E6%9D%A1%E6%8C%87%E4%BB%A4gumtrace-%E7%BC%96%E8%AF%91%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B1%A1%E7%82%B9%E5%88%86%E6%9E%90/</link>
+      <pubDate>Wed, 23 Dec 2026 23:43:43 +0800</pubDate>
+      <guid>https://cyrus-studio.github.io/blog/posts/10-%E7%A7%92%E8%AE%B0%E5%BD%95-680-%E4%B8%87%E6%9D%A1%E6%8C%87%E4%BB%A4gumtrace-%E7%BC%96%E8%AF%91%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B1%A1%E7%82%B9%E5%88%86%E6%9E%90/</guid>
       <description>版权归作者所有，如有转发，请注明文章出处：https://cyrus-studio.github.io/blog/&#xA;前言 GumTrace 是一个基于 Frida Gum / Stalker 开发的 ARM64 动态指令追踪与分析工具，能够在目标程序运行时，逐条记录 Native 指令的执行过程，包括寄存器变化、内存读写、函数调用及数据流传播，并支持离线污点分析。&#xA;项目地址：https://github.com/lidongyooo/GumTrace&#xA;编译生成 libGumTrace.so GumTrace 以共享库的形式注入目标进程。&#xA;环境要求：&#xA;环境 要求 Android NDK r29+ CMake 3.10+ 目标架构 arm64-v8a 下载源码&#xA;git clone https://github.com/lidongyooo/GumTrace.git&#xD;cd GumTrace 设置 ANDROID_NDK_HOME 环境变量&#xA;export ANDROID_NDK_HOME=/mnt/case_sensitive/ndk/android-ndk-r29 检查是否设置成功：&#xA;echo $ANDROID_NDK_HOME 安装 CMake&#xA;sudo apt update&#xD;sudo apt install cmake -y 检查 CMake&#xA;cmake --version&#xD;which cmake 开始编译&#xA;./build_android.sh 编译成功&#xA;cyrus@:~/GumTrace$ ./build_android.sh&#xD;Building for Android (arm64-v8a) with NDK: /mnt/case_sensitive/ndk/android-ndk-r29&#xD;-- The CXX compiler identification is Clang 21.</description>
     </item>
     <item>

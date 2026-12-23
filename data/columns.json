@@ -65,6 +65,7 @@
   {
     "name": "Frida",
     "files": [
+      "10 秒记录 680 万条指令：GumTrace 编译、部署与污点分析",
       "深度定制 Frida 14：抹除特征、符号混淆与二进制 Patch 实战",
       "基于 tcpdump 解析 Frida 通信协议：实现 frida-server 端口扫描与绕过",
       "Frida 检测与对抗实战：进程、maps、线程、符号全特征清除",
