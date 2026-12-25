@@ -6,8 +6,15 @@
     <description>Recent content on CYRUS STUDIO</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:46:37 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:43:54 +0800</lastBuildDate>
     <atom:link href="https://cyrus-studio.github.io/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>百万级指令难分析？Trace UI 联动 AI 开启 ARM64 自动化逆向</title>
+      <link>https://cyrus-studio.github.io/blog/posts/%E7%99%BE%E4%B8%87%E7%BA%A7%E6%8C%87%E4%BB%A4%E9%9A%BE%E5%88%86%E6%9E%90trace-ui-%E8%81%94%E5%8A%A8-ai-%E5%BC%80%E5%90%AF-arm64-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%80%86%E5%90%91/</link>
+      <pubDate>Sat, 26 Dec 2026 00:43:54 +0800</pubDate>
+      <guid>https://cyrus-studio.github.io/blog/posts/%E7%99%BE%E4%B8%87%E7%BA%A7%E6%8C%87%E4%BB%A4%E9%9A%BE%E5%88%86%E6%9E%90trace-ui-%E8%81%94%E5%8A%A8-ai-%E5%BC%80%E5%90%AF-arm64-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%80%86%E5%90%91/</guid>
+      <description>转载请注明出处，更多内容请访问：https://cyrus-studio.github.io/blog/&#xA;一、Trace UI 在分析某 App 核心算法时，你是否曾被 GumTrace 导出的几百万行 trace.log 淹没？在海量的汇编指令中，寻找一个加密密钥或一段混淆逻辑，就像在大海里捞针。单纯的文本搜索已经失效，我们需要的是一套能‘读懂’指令流的操作系统。&#xA;Trace UI 是基于 Tauri 2 + React 的 ARM64 指令级 Trace 分析工具，支持 GumTrace 和 Unidbg 两种日志格式。能够解析和浏览程序运行时的指令执行记录，提供指令浏览、函数调用树、寄存器与内存分析、字符串提取、污点追踪、数据依赖 DAG 以及密码算法识别等功能，并支持通过 MCP 接入 AI 助手（如 Codex），实现自动化 Trace 分析与辅助逆向&#xA;项目地址：https://github.com/imj01y/trace-ui&#xA;关于 GumTrace 参考：10 秒记录 680 万条指令：GumTrace 编译、部署与污点分析&#xA;Trace UI 下载与安装：https://github.com/imj01y/trace-ui/releases&#xA;二、分析 trace.log Ctrl + O 打开 trace.log，或者直接拖入。&#xA;1. Trace 指令浏览 指令列表： 显示每条指令的序号、地址、反汇编、执行前寄存器状态和执行后的变化。&#xA;列名 含义 作用 Seq 指令序号（行号） 标识 Trace 中的执行顺序 Address 指令地址 指令在模块中的地址 Disassembly 反汇编 ARM64 汇编指令 Before 执行前状态 指令执行前的寄存器状态 Changes 执行后变化 指令执行后发生变化的寄存器或状态 指令状态标记： 左侧的 R、W 等标记，用于提示指令的内存访问行为。</description>
+    </item>
     <item>
       <title>10 秒记录 680 万条指令：GumTrace 编译、部署与污点分析</title>
       <link>https://cyrus-studio.github.io/blog/posts/10-%E7%A7%92%E8%AE%B0%E5%BD%95-680-%E4%B8%87%E6%9D%A1%E6%8C%87%E4%BB%A4gumtrace-%E7%BC%96%E8%AF%91%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%B1%A1%E7%82%B9%E5%88%86%E6%9E%90/</link>
