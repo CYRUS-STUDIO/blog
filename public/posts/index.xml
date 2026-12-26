@@ -6,8 +6,15 @@
     <description>Recent content in Posts on CYRUS STUDIO</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:43:54 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 23:24:24 +0800</lastBuildDate>
     <atom:link href="https://cyrus-studio.github.io/blog/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>告别纯手工逆向：IDA MCP &#43; AI 实现 SO 自动化分析</title>
+      <link>https://cyrus-studio.github.io/blog/posts/%E5%91%8A%E5%88%AB%E7%BA%AF%E6%89%8B%E5%B7%A5%E9%80%86%E5%90%91ida-mcp-&#43;-ai-%E5%AE%9E%E7%8E%B0-so-%E8%87%AA%E5%8A%A8%E5%8C%96%E5%88%86%E6%9E%90/</link>
+      <pubDate>Sat, 26 Dec 2026 23:24:24 +0800</pubDate>
+      <guid>https://cyrus-studio.github.io/blog/posts/%E5%91%8A%E5%88%AB%E7%BA%AF%E6%89%8B%E5%B7%A5%E9%80%86%E5%90%91ida-mcp-&#43;-ai-%E5%AE%9E%E7%8E%B0-so-%E8%87%AA%E5%8A%A8%E5%8C%96%E5%88%86%E6%9E%90/</guid>
+      <description>转载请注明出处，更多内容请访问：https://cyrus-studio.github.io/blog/&#xA;一、Hex-Rays IDA MCP Hex-Rays IDA MCP 是 Hex-Rays 官方推出的 IDA Pro MCP 服务，能够通过 MCP 协议将 IDA Pro 与 AI 助手（如 Codex、Claude）连接起来。&#xA;它能让 AI 能够直接调用 IDA 的分析能力，读取反汇编代码、反编译伪代码、查询函数调用关系和交叉引用等，辅助理解二进制程序的内部逻辑，提高软件逆向分析效率。&#xA;相关链接：&#xA;IDA MCP 文档：https://docs.hex-rays.com/add-ons/mcp&#xA;项目地址：https://github.com/HexRaysSA/ida-mcp&#xA;IDA Pro 9.4 下载安装地址：https://bbs.kanxue.com/thread-293045.htm&#xA;方案如下：&#xA;IDA Pro 9.4：负责加载和分析 SO 文件。&#xA;Hex-Rays IDA MCP：提供 IDA 的 MCP 接口。&#xA;Codex：作为 AI 客户端，调用 MCP 工具。&#xA;Python 3.11+：运行 MCP Server 及相关组件。&#xA;二、安装前检查环境 打开 PowerShell，先检查以下工具。&#xA;检查 Git、uv、Python git --version&#xD;uv --version&#xD;py -0p 官方项目要求：</description>
+    </item>
     <item>
       <title>百万级指令难分析？Trace UI 联动 AI 开启 ARM64 自动化逆向</title>
       <link>https://cyrus-studio.github.io/blog/posts/%E7%99%BE%E4%B8%87%E7%BA%A7%E6%8C%87%E4%BB%A4%E9%9A%BE%E5%88%86%E6%9E%90trace-ui-%E8%81%94%E5%8A%A8-ai-%E5%BC%80%E5%90%AF-arm64-%E8%87%AA%E5%8A%A8%E5%8C%96%E9%80%86%E5%90%91/</link>
@@ -28,13 +35,6 @@
       <pubDate>Mon, 21 Dec 2026 13:16:44 +0800</pubDate>
       <guid>https://cyrus-studio.github.io/blog/posts/%E6%B7%B1%E5%BA%A6%E5%AE%9A%E5%88%B6-frida-14%E6%8A%B9%E9%99%A4%E7%89%B9%E5%BE%81%E7%AC%A6%E5%8F%B7%E6%B7%B7%E6%B7%86%E4%B8%8E%E4%BA%8C%E8%BF%9B%E5%88%B6-patch-%E5%AE%9E%E6%88%98/</guid>
       <description>版权归作者所有，如有转发，请注明文章出处：https://cyrus-studio.github.io/blog/&#xA;编译 Frida14 环境准备 下载源码&#xA;git clone https://github.com/frida/frida.git 切换到目标版本&#xA;# 切版本&#xD;git checkout 14.1.0&#xD;# 强制同步 submodule 到 tag 对应版本&#xD;git submodule update --init --recursive --force&#xD;# 确认子模块是否已经同步&#xD;git submodule status 确认需要的 NDK 版本&#xA;cyrus@:/mnt/case_sensitive/ndk$ cd ~/frida&#xD;cyrus@:~/frida$ grep -nE &amp;#39;ndk_required|android_ndk_version|android_ndk_major_version&amp;#39; \&#xD;releng/setup-env.sh Makefile.sdk.mk&#xD;releng/setup-env.sh:104: ndk_required=21&#xD;releng/setup-env.sh:111: if [ &amp;#34;$ndk_installed_version&amp;#34; -ne &amp;#34;$ndk_required&amp;#34; ]; then&#xD;releng/setup-env.sh:114: echo &amp;#34;Unsupported NDK version $ndk_installed_version. Please install NDK r$ndk_required.&amp;#34;&#xD;releng/setup-env.sh:116: echo &amp;#34;Frida&amp;#39;s SDK - the prebuilt dependencies snapshot - was compiled against r$ndk_required,&amp;#34;&#xD;releng/setup-env.</description>
-    </item>
-    <item>
-      <title>告别纯手工逆向：IDA MCP &#43; AI 实现 SO 自动化分析</title>
-      <link>https://cyrus-studio.github.io/blog/posts/%E5%91%8A%E5%88%AB%E7%BA%AF%E6%89%8B%E5%B7%A5%E9%80%86%E5%90%91ida-mcp-&#43;-ai-%E5%AE%9E%E7%8E%B0-so-%E8%87%AA%E5%8A%A8%E5%8C%96%E5%88%86%E6%9E%90/</link>
-      <pubDate>Wed, 16 Dec 2026 19:48:18 +0800</pubDate>
-      <guid>https://cyrus-studio.github.io/blog/posts/%E5%91%8A%E5%88%AB%E7%BA%AF%E6%89%8B%E5%B7%A5%E9%80%86%E5%90%91ida-mcp-&#43;-ai-%E5%AE%9E%E7%8E%B0-so-%E8%87%AA%E5%8A%A8%E5%8C%96%E5%88%86%E6%9E%90/</guid>
-      <description>版权归作者所有，如有转发，请注明文章出处：https://cyrus-studio.github.io/blog/&#xA;一、Hex-Rays IDA MCP Hex-Rays IDA MCP 是 Hex-Rays 官方推出的 IDA Pro MCP 服务，能够通过 MCP 协议将 IDA Pro 与 AI 助手（如 Codex、Claude）连接起来。&#xA;它能让 AI 能够直接调用 IDA 的分析能力，读取反汇编代码、反编译伪代码、查询函数调用关系和交叉引用等，辅助理解二进制程序的内部逻辑，提高软件逆向分析效率。&#xA;相关链接：&#xA;IDA MCP 文档：https://docs.hex-rays.com/add-ons/mcp&#xA;项目地址：https://github.com/HexRaysSA/ida-mcp&#xA;IDA Pro 9.4 下载安装地址：https://bbs.kanxue.com/thread-293045.htm&#xA;方案如下：&#xA;IDA Pro 9.4：负责加载和分析 SO 文件。&#xA;Hex-Rays IDA MCP：提供 IDA 的 MCP 接口。&#xA;Codex：作为 AI 客户端，调用 MCP 工具。&#xA;Python 3.11+：运行 MCP Server 及相关组件。&#xA;二、安装前检查环境 打开 PowerShell，先检查以下工具。&#xA;检查 Git、uv、Python git --version&#xD;uv --version&#xD;py -0p 官方项目要求：</description>
     </item>
     <item>
       <title>Miniconda 全攻略：优雅管理你的 Python 环境</title>
